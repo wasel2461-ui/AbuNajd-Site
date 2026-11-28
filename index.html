@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أبو نجد | Abu Najd — تعديل ديسكورد وإضافات حصرية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #09090b;
+      --bg-card: #121216;
+      --bg-card-hover: #18181e;
+      --border: #24242c;
+      --gold: #eab308;
+      --gold-light: #fde047;
+      --gold-glow: rgba(234, 179, 8, 0.18);
+      --text-main: #f4f4f6;
+      --text-muted: #9ca3af;
+      --discord-blurple: #5865F2;
+      --danger: #e74c3c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* خلفية إضاءة خفيفة أعلى الصفحة */
+    .bg-glow {
+      position: fixed;
+      top: -180px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 750px;
+      height: 420px;
+      background: radial-gradient(circle, var(--gold-glow) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* الشريط العلوي */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 9, 11, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ca8a04, #facc15);
+      color: #09090b;
+      font-weight: 900;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px var(--gold-glow);
+    }
+
+    .brand-text {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-text span {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .btn-github {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main) !important;
+      padding: 7px 16px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-github:hover {
+      border-color: var(--gold);
+    }
+
+    /* القسم الرئيسي Hero */
+    .hero {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 75px 24px 60px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(234, 179, 8, 0.1);
+      border: 1px solid rgba(234, 179, 8, 0.3);
+      color: var(--gold-light);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 44px;
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #facc15, #ca8a04);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 17px;
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #eab308, #ca8a04);
+      color: #09090b;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 13px 26px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 8px 25px rgba(234, 179, 8, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(234, 179, 8, 0.35);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 16px;
+      padding: 13px 24px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      background: var(--bg-card-hover);
+    }
+
+    /* بطاقة المعاينة الحية */
+    .preview-box {
+      background: #141419;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      position: relative;
+    }
+
+    .preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dots span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .discord-msg {
+      background: #1b1b22;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    .discord-msg .user {
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+
+    .alert-demo {
+      background: rgba(231, 76, 60, 0.14);
+      border-right: 4px solid var(--danger);
+      padding: 12px 14px;
+      border-radius: 8px;
+      animation: pulseAlert 2.5s infinite;
+    }
+
+    .alert-demo-title {
+      color: #ff6b5b;
+      font-weight: 800;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    @keyframes pulseAlert {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.015); }
+    }
+
+    /* قسم المميزات */
+    .section {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 60px 24px;
+    }
+
+    .section-title {
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      margin-bottom: 32px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .feature-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .feature-icon {
+      font-size: 26px;
+      margin-bottom: 12px;
+    }
+
+    .feature-card h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* مكتبة الإضافات (نفس ستايل Vencord) */
+    .plugins-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 260px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 10px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(234, 179, 8, 0.08);
+    }
+
+    .plugins-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .plugin-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .plugin-card:hover {
+      border-color: var(--gold);
+      background: var(--bg-card-hover);
+    }
+
+    .plugin-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .plugin-name {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .plugin-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: rgba(234, 179, 8, 0.14);
+      color: var(--gold-light);
+    }
+
+    .plugin-desc {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .plugin-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #71717a;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    /* التذييل */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 850px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero p {
+        margin-inline: auto;
+      }
+      .hero-actions {
+        justify-content: center;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-glow"></div>
+
+  <!-- الشريط العلوي -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-logo">AN</div>
+        <div class="brand-text">أبو <span>نجد</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">المميزات</a>
+        <a href="#plugins">الإضافات (Plugins)</a>
+        <a href="#install">طريقة التثبيت</a>
+        <a href="https://github.com" target="_blank" class="btn-github">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- القسم الرئيسي -->
+  <section class="hero">
+    <div>
+      <div class="badge">⚡ الإصدار الرسمي 1.0 • مبني على نواة Vencord</div>
+      <h1>تعديل ديسكورد المتكامل باسم <span>أبو نجد</span></h1>
+      <p>
+        نسخة ديسكورد معدلة خفيفة وسريعة مع إضافات حصرية مدمجة جاهزة للاستخدام بضغطة زر، ودعم كامل للثيمات المخصصة دون التأثير على أداء الجهاز.
+      </p>
+      <div class="hero-actions">
+        <a href="#install" class="btn-primary">⬇ تحميل المثبّت (Windows)</a>
+        <a href="#plugins" class="btn-secondary">استعراض الإضافات</a>
+      </div>
+    </div>
+
+    <!-- معاينة حية لإضافة وصولي -->
+    <div class="preview-box">
+      <div class="preview-header">
+        <div class="dots">
+          <span style="background:#ef4444"></span>
+          <span style="background:#eab308"></span>
+          <span style="background:#22c55e"></span>
+        </div>
+        <span style="font-size:12px; color:#9ca3af;">معاينة حية • إضافة وصولي</span>
+      </div>
+      <div class="discord-msg">
+        <div class="user">أبو نجد</div>
+        <div>يا شباب التحديث الجديد صار جاهز للتحميل 🔥</div>
+      </div>
+      <div class="alert-demo">
+        <div class="alert-demo-title">🚨 تنبيه رسالة محذوفة (وصولي)</div>
+        <div style="font-size:13px; color:#f4f4f6;">
+          <strong>خالد:</strong> "أرسل لي رابط السيرفر بالخاص"
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم المميزات -->
+  <section id="features" class="section">
+    <h2 class="section-title">ليش تستخدم نسخة أبو نجد؟</h2>
+    <p class="section-sub">مصممة لتعطيك أفضل تجربة في ديسكورد بدون تعقيد.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🧩</div>
+        <h3>إضافات حصرية مدمجة</h3>
+        <p>تأتي مع إضافات جاهزة مثل "وصولي" لتنبيه الرسائل المحذوفة وغيرها بدون الحاجة لتركيب ملفات يدوياً.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>أداء فائق وخفيف</h3>
+        <p>لا يستهلك الرام أو المعالج، ويحافظ على سرعة فتح ديسكورد والتنقل بين السيرفرات.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎨</div>
+        <h3>دعم كامل للثيمات</h3>
+        <p>اربط أي ثيم CSS خارجي أو خصص ألوان الواجهة بالكامل بضغطة زر من الإعدادات.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔄</div>
+        <h3>تحديثات تلقائية</h3>
+        <p>حدّث نسختك وإضافاتك مباشرة من داخل إعدادات ديسكورد بضغطة زر واحدة.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم مكتبة الإضافات -->
+  <section id="plugins" class="section">
+    <h2 class="section-title">مكتبة الإضافات (Plugins)</h2>
+    <p class="section-sub">ابحث في الإضافات المدمجة في نسخة أبو نجد وتعرّف على وظيفة كل إضافة.</p>
+
+    <div class="plugins-controls">
+      <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن إضافة (مثال: وصولي، رسائل، ثيمات...)" />
+      <button class="filter-btn active" data-filter="all">الكل</button>
+      <button class="filter-btn" data-filter="exclusive">حصرية لـ أبو نجد</button>
+      <button class="filter-btn" data-filter="utility">أدوات مساعدة</button>
+    </div>
+
+    <div class="plugins-grid" id="pluginsGrid"></div>
+  </section>
+
+  <!-- قسم التثبيت -->
+  <section id="install" class="section">
+    <h2 class="section-title">طريقة التثبيت في 3 خطوات</h2>
+    <p class="section-sub">عملية التثبيت تستغرق أقل من دقيقة واحدة.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">1️⃣</div>
+        <h3>حمّل أداة التثبيت</h3>
+        <p>اضغط على زر التحميل لتنزيل ملف <code>AbuNajdInstaller.exe</code> على جهازك.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">2️⃣</div>
+        <h3>اختر نسخة ديسكورد</h3>
+        <p>شغّل الأداة واختر مسار ديسكورد المثبت لديك ثم اضغط على <strong>Install</strong>.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">3️⃣</div>
+        <h3>أعد تشغيل ديسكورد</h3>
+        <p>أعد تشغيل ديسكورد وستجد قسم <strong>أبو نجد</strong> في الإعدادات لتفعيل الإضافات.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    تم التطوير بواسطة <strong>أبو نجد (Abu Najd)</strong> • مبني على نواة Vencord مفتوحة المصدر (GPL-3.0)
+  </footer>
+
+  <script>
+    // قائمة الإضافات (تقدر تزيد عليها أي إضافة تبرمجها مستقبلاً)
+    const pluginsData = [
+      {
+        name: "وصولي (DeletedMessageAlert)",
+        tag: "exclusive",
+        tagLabel: "حصرية • أبو نجد",
+        desc: "ينبهك بتنبيه ملوّن قابل للتخصيص يظهر في الشاشة فور حذف أي شخص لرسالته في الشات مع عرض نص الرسالة ومدة بقاء التنبيه.",
+        author: "أبو نجد"
+      },
+      {
+        name: "MessageLogger",
+        tag: "utility",
+        tagLabel: "أداة مساعدة",
+        desc: "يحفظ سجل الرسائل المحذوفة والمعدلة داخل المحادثات للرجوع إليها في أي وقت.",
+        author: "Vencord Core"
+      },
+      {
+        name: "FakeNitro",
+        tag: "utility",
+        tagLabel: "أداة مساعدة",
+        desc: "يتيح لك استخدام الإيموجيات والملصقات المتحركة من أي سيرفر ورفع جودة البث.",
+        author: "Vencord Core"
+      },
+      {
+        name: "ThemeAttributes",
+        tag: "utility",
+        tagLabel: "أداة مساعدة",
+        desc: "يضيف خصائص CSS متقدمة لتخصيص مظهر وثيمات ديسكورد بدقة عالية.",
+        author: "Vencord Core"
+      }
+    ];
+
+    const grid = document.getElementById("pluginsGrid");
+    const searchInput = document.getElementById("searchInput");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    let currentFilter = "all";
+
+    function renderPlugins() {
+      const query = searchInput.value.trim().toLowerCase();
+      grid.innerHTML = "";
+
+      const filtered = pluginsData.filter(p => {
+        const matchesFilter = currentFilter === "all" || p.tag === currentFilter;
+        const matchesSearch =
+          p.name.toLowerCase().includes(query) ||
+          p.desc.toLowerCase().includes(query);
+        return matchesFilter && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="color:#9ca3af;">لا توجد إضافات تطابق بحثك.</p>`;
+        return;
+      }
+
+      filtered.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "plugin-card";
+        card.innerHTML = `
+          <div>
+            <div class="plugin-top">
+              <div class="plugin-name">${p.name}</div>
+              <span class="plugin-tag">${p.tagLabel}</span>
+            </div>
+            <p class="plugin-desc">${p.desc}</p>
+          </div>
+          <div class="plugin-footer">
+            <span>المطور: ${p.author}</span>
+            <span>مدمجة جاهزة ✓</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    searchInput.addEventListener("input", renderPlugins);
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderPlugins();
+      });
+    });
+
+    renderPlugins();
+  </script>
+</body>
+</html>
