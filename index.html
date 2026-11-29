@@ -1,688 +1,186 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>أبو نجد | Abu Najd — تعديل ديسكورد وإضافات حصرية</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-main: #09090b;
-      --bg-card: #121216;
-      --bg-card-hover: #18181e;
-      --border: #24242c;
-      --gold: #eab308;
-      --gold-light: #fde047;
-      --gold-glow: rgba(234, 179, 8, 0.18);
-      --text-main: #f4f4f6;
-      --text-muted: #9ca3af;
-      --discord-blurple: #5865F2;
-      --danger: #e74c3c;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Cairo', sans-serif;
-    }
-
-    body {
-      background-color: var(--bg-main);
-      color: var(--text-main);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    /* خلفية إضاءة خفيفة أعلى الصفحة */
-    .bg-glow {
-      position: fixed;
-      top: -180px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 750px;
-      height: 420px;
-      background: radial-gradient(circle, var(--gold-glow) 0%, transparent 70%);
-      pointer-events: none;
-      z-index: -1;
-    }
-
-    /* الشريط العلوي */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(9, 9, 11, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-container {
-      max-width: 1150px;
-      margin: 0 auto;
-      padding: 14px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--text-main);
-    }
-
-    .brand-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #ca8a04, #facc15);
-      color: #09090b;
-      font-weight: 900;
-      font-size: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 18px var(--gold-glow);
-    }
-
-    .brand-text {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
-    }
-
-    .brand-text span {
-      color: var(--gold);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 15px;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--gold);
-    }
-
-    .btn-github {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-main) !important;
-      padding: 7px 16px;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn-github:hover {
-      border-color: var(--gold);
-    }
-
-    /* القسم الرئيسي Hero */
-    .hero {
-      max-width: 1150px;
-      margin: 0 auto;
-      padding: 75px 24px 60px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 40px;
-      align-items: center;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(234, 179, 8, 0.1);
-      border: 1px solid rgba(234, 179, 8, 0.3);
-      color: var(--gold-light);
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 18px;
-    }
-
-    .hero h1 {
-      font-size: 44px;
-      font-weight: 900;
-      line-height: 1.25;
-      margin-bottom: 16px;
-    }
-
-    .hero h1 span {
-      background: linear-gradient(90deg, #facc15, #ca8a04);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero p {
-      color: var(--text-muted);
-      font-size: 17px;
-      margin-bottom: 28px;
-      max-width: 560px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #eab308, #ca8a04);
-      color: #09090b;
-      font-weight: 800;
-      font-size: 16px;
-      padding: 13px 26px;
-      border-radius: 10px;
-      border: none;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      transition: transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 8px 25px rgba(234, 179, 8, 0.25);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 30px rgba(234, 179, 8, 0.35);
-    }
-
-    .btn-secondary {
-      background: var(--bg-card);
-      color: var(--text-main);
-      font-weight: 700;
-      font-size: 16px;
-      padding: 13px 24px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      text-decoration: none;
-      transition: border-color 0.2s, background 0.2s;
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--gold);
-      background: var(--bg-card-hover);
-    }
-
-    /* بطاقة المعاينة الحية */
-    .preview-box {
-      background: #141419;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-      position: relative;
-    }
-
-    .preview-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 16px;
-    }
-
-    .dots {
-      display: flex;
-      gap: 6px;
-    }
-
-    .dots span {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-    }
-
-    .discord-msg {
-      background: #1b1b22;
-      padding: 12px 14px;
-      border-radius: 10px;
-      margin-bottom: 12px;
-      font-size: 14px;
-    }
-
-    .discord-msg .user {
-      font-weight: 700;
-      color: var(--gold);
-      margin-bottom: 2px;
-    }
-
-    .alert-demo {
-      background: rgba(231, 76, 60, 0.14);
-      border-right: 4px solid var(--danger);
-      padding: 12px 14px;
-      border-radius: 8px;
-      animation: pulseAlert 2.5s infinite;
-    }
-
-    .alert-demo-title {
-      color: #ff6b5b;
-      font-weight: 800;
-      font-size: 13px;
-      margin-bottom: 4px;
-    }
-
-    @keyframes pulseAlert {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.015); }
-    }
-
-    /* قسم المميزات */
-    .section {
-      max-width: 1150px;
-      margin: 0 auto;
-      padding: 60px 24px;
-    }
-
-    .section-title {
-      font-size: 30px;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .section-sub {
-      color: var(--text-muted);
-      margin-bottom: 32px;
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-    }
-
-    .feature-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-
-    .feature-card:hover {
-      border-color: var(--gold);
-      transform: translateY(-3px);
-    }
-
-    .feature-icon {
-      font-size: 26px;
-      margin-bottom: 12px;
-    }
-
-    .feature-card h3 {
-      font-size: 18px;
-      margin-bottom: 8px;
-    }
-
-    .feature-card p {
-      color: var(--text-muted);
-      font-size: 14px;
-    }
-
-    /* مكتبة الإضافات (نفس ستايل Vencord) */
-    .plugins-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .search-input {
-      flex: 1;
-      min-width: 260px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 12px 16px;
-      border-radius: 10px;
-      font-size: 15px;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .search-input:focus {
-      border-color: var(--gold);
-    }
-
-    .filter-btn {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 10px 18px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 14px;
-      transition: all 0.2s;
-    }
-
-    .filter-btn.active, .filter-btn:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-      background: rgba(234, 179, 8, 0.08);
-    }
-
-    .plugins-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 16px;
-    }
-
-    .plugin-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: border-color 0.2s, background 0.2s;
-    }
-
-    .plugin-card:hover {
-      border-color: var(--gold);
-      background: var(--bg-card-hover);
-    }
-
-    .plugin-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-
-    .plugin-name {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .plugin-tag {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 6px;
-      background: rgba(234, 179, 8, 0.14);
-      color: var(--gold-light);
-    }
-
-    .plugin-desc {
-      color: var(--text-muted);
-      font-size: 14px;
-      margin-bottom: 16px;
-    }
-
-    .plugin-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      color: #71717a;
-      border-top: 1px solid var(--border);
-      padding-top: 10px;
-    }
-
-    /* التذييل */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 32px 24px;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 14px;
-      margin-top: 40px;
-    }
-
-    @media (max-width: 850px) {
-      .hero {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-      .hero p {
-        margin-inline: auto;
-      }
-      .hero-actions {
-        justify-content: center;
-      }
-      .nav-links {
-        display: none;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أبو نجد | تعديل ديسكورد المتكامل</title>
+<meta name="description" content="أبو نجد - نسخة ديسكورد معدّلة مبنية على فينكورد، فيها إضافات حصرية مثل تنبيه الرسائل المحذوفة، مع دعم كامل للثيمات وأداء خفيف. حمّل المثبّت مجاناً.">
+<meta name="keywords" content="Abu Najd, أبو نجد, Vencord, فينكورد عربي, تعديل ديسكورد, Discord Mod">
+<meta property="og:title" content="أبو نجد | تعديل ديسكورد المتكامل">
+<meta property="og:description" content="نسخة ديسكورد معدّلة وسريعة فيها إضافات حصرية ودعم كامل للثيمات.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --accent: #eab308; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Cairo', system-ui, sans-serif; background: #0a0a0d; color: #f4f4f6; }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--accent); color: #0a0a0d; }
+  .anl { color: #9a9aa5; transition: color .15s ease; }
+  .anl:hover { color: #f4f4f6; }
+  .btn-ghost:hover { background: rgba(255,255,255,0.06); }
+  .btn-solid:hover { filter: brightness(1.08); }
+  .feat-card:hover { border-color: rgba(255,255,255,0.18); background: #17171d; }
+  @media (max-width: 860px) {
+    .nav-links { display: none !important; }
+    .hero-row { flex-direction: column !important; }
+    .hero-text { max-width: 100% !important; }
+  }
+</style>
 </head>
 <body>
 
-  <div class="bg-glow"></div>
+<div style="width: 100%; min-height: 100vh; background: #0a0a0d; color: #f4f4f6; display: flex; flex-direction: column;">
 
-  <!-- الشريط العلوي -->
-  <header>
-    <div class="nav-container">
-      <a href="#" class="brand">
-        <div class="brand-logo">AN</div>
-        <div class="brand-text">أبو <span>نجد</span></div>
-      </a>
-      <nav class="nav-links">
-        <a href="#features">المميزات</a>
-        <a href="#plugins">الإضافات (Plugins)</a>
-        <a href="#install">طريقة التثبيت</a>
-        <a href="https://github.com" target="_blank" class="btn-github">GitHub</a>
-      </nav>
+  <nav style="position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; padding: 18px 48px; background: rgba(10,10,13,0.85); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.08);">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <div style="width: 34px; height: 34px; border-radius: 9px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 900; color: #0a0a0d; font-size: 15px;">ن</div>
+      <span style="font-weight: 800; font-size: 18px;">أبو نجد</span>
     </div>
-  </header>
-
-  <!-- القسم الرئيسي -->
-  <section class="hero">
-    <div>
-      <div class="badge">⚡ الإصدار الرسمي 1.0 • مبني على نواة Vencord</div>
-      <h1>تعديل ديسكورد المتكامل باسم <span>أبو نجد</span></h1>
-      <p>
-        نسخة ديسكورد معدلة خفيفة وسريعة مع إضافات حصرية مدمجة جاهزة للاستخدام بضغطة زر، ودعم كامل للثيمات المخصصة دون التأثير على أداء الجهاز.
-      </p>
-      <div class="hero-actions">
-        <a href="https://github.com/wasel2461-ui/AbuNajd-Site/releases/latest" target="_blank" class="btn-primary">⬇ تحميل المثبّت (Windows)</a>
-        <a href="#plugins" class="btn-secondary">استعراض الإضافات</a>
-      </div>
+    <div class="nav-links" style="display: flex; align-items: center; gap: 32px; font-size: 14px; font-weight: 600;">
+      <a href="#features" class="anl">المميزات</a>
+      <a href="#plugins" class="anl">الإضافات (Plugins)</a>
+      <a href="#install" class="anl">طريقة التثبيت</a>
+      <a href="https://github.com/wasel2461-ui/AbuNajd" target="_blank" rel="noopener" class="anl">GitHub</a>
     </div>
+    <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; color: #0a0a0d;">AN</div>
+  </nav>
 
-    <!-- معاينة حية لإضافة وصولي -->
-    <div class="preview-box">
-      <div class="preview-header">
-        <div class="dots">
-          <span style="background:#ef4444"></span>
-          <span style="background:#eab308"></span>
-          <span style="background:#22c55e"></span>
+  <section style="padding: 96px 48px 72px; display: flex; justify-content: center;">
+    <div class="hero-row" style="display: flex; align-items: center; gap: 64px; max-width: 1240px; width: 100%; flex-wrap: wrap;">
+
+      <div class="hero-text" style="flex: 1 1 480px; max-width: 620px; display: flex; flex-direction: column; gap: 24px;">
+        <div style="display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 999px; background: rgba(234,179,8,0.1); border: 1px solid rgba(234,179,8,0.35); color: var(--accent); font-size: 13px; font-weight: 700;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg>
+          الإصدار 1.0 • مبني على نواة Vencord
         </div>
-        <span style="font-size:12px; color:#9ca3af;">معاينة حية • إضافة وصولي</span>
-      </div>
-      <div class="discord-msg">
-        <div class="user">أبو نجد</div>
-        <div>يا شباب التحديث الجديد صار جاهز للتحميل 🔥</div>
-      </div>
-      <div class="alert-demo">
-        <div class="alert-demo-title">🚨 تنبيه رسالة محذوفة (وصولي)</div>
-        <div style="font-size:13px; color:#f4f4f6;">
-          <strong>خالد:</strong> "أرسل لي رابط السيرفر بالخاص"
+
+        <h1 style="margin: 0; font-size: 48px; line-height: 1.25; font-weight: 900;">
+          تعديل ديسكورد المتكامل<br>باسم <span style="color: var(--accent);">أبو نجد</span>
+        </h1>
+
+        <p style="margin: 0; font-size: 17px; line-height: 1.9; color: #b0b0b8; max-width: 540px;">
+          نسخة ديسكورد معدّلة وسريعة، فيها إضافات حصرية مثل تنبيه الرسائل المحذوفة، مع دعم كامل للثيمات — بدون أي تأثير يذكر على أداء جهازك.
+        </p>
+
+        <div style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px;">
+          <a href="https://github.com/wasel2461-ui/AbuNajd" target="_blank" rel="noopener" class="btn-ghost" style="padding: 14px 26px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15); font-weight: 700; font-size: 15px; display: inline-flex; align-items: center; gap: 8px;">
+            استعراض الإضافات
+          </a>
+          <a href="https://github.com/wasel2461-ui/AbuNajd/releases/latest/download/AbuNajd-Setup.exe" rel="noopener" class="btn-solid" style="padding: 14px 26px; border-radius: 10px; background: var(--accent); color: #0a0a0d; font-weight: 800; font-size: 15px; display: inline-flex; align-items: center; gap: 8px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16"/></svg>
+            تحميل المثبّت (Windows)
+          </a>
         </div>
       </div>
+
+      <div style="flex: 1 1 360px; max-width: 420px; width: 100%;">
+        <div style="background: #121216; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; overflow: hidden; box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6);">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.08);">
+            <span style="font-size: 12px; color: #7a7a82; font-weight: 700;">معاينة حية • إضافة وصولي</span>
+            <div style="display: flex; gap: 6px;">
+              <div style="width: 10px; height: 10px; border-radius: 50%; background: #3fb950;"></div>
+              <div style="width: 10px; height: 10px; border-radius: 50%; background: #d29922;"></div>
+              <div style="width: 10px; height: 10px; border-radius: 50%; background: #f85149;"></div>
+            </div>
+          </div>
+          <div style="padding: 18px; display: flex; flex-direction: column; gap: 10px;">
+            <div style="background: #1a1a20; border-radius: 10px; padding: 12px 14px;">
+              <div style="font-size: 13px; font-weight: 800; margin-bottom: 4px;">أبو نجد</div>
+              <div style="font-size: 13px; color: #c7c7cd; line-height: 1.6;">يا شباب، التحديث الجديد صار جاهز للتحميل 🚀</div>
+            </div>
+            <div style="background: rgba(248,81,73,0.12); border: 1px solid rgba(248,81,73,0.35); border-radius: 10px; padding: 12px 14px;">
+              <div style="font-size: 13px; font-weight: 800; color: #ff7b72; margin-bottom: 4px; display: flex; align-items: center; gap: 6px;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m2 0-1 13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1L6 7"/></svg>
+                تنبيه رسالة محذوفة (وصولي)
+              </div>
+              <div style="font-size: 13px; color: #e8b4b1; line-height: 1.6;">خالد: "أرسل لي رابط السيرفر بالخاص"</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </div>
   </section>
 
-  <!-- قسم المميزات -->
-  <section id="features" class="section">
-    <h2 class="section-title">ليش تستخدم نسخة أبو نجد؟</h2>
-    <p class="section-sub">مصممة لتعطيك أفضل تجربة في ديسكورد بدون تعقيد.</p>
-    <div class="features-grid">
-      <div class="feature-card">
-        <div class="feature-icon">🧩</div>
-        <h3>إضافات حصرية مدمجة</h3>
-        <p>تأتي مع إضافات جاهزة مثل "وصولي" لتنبيه الرسائل المحذوفة وغيرها بدون الحاجة لتركيب ملفات يدوياً.</p>
+  <section id="features" style="padding: 72px 48px 96px; display: flex; justify-content: center;">
+    <div style="max-width: 1180px; width: 100%; display: flex; flex-direction: column; gap: 48px;">
+      <div style="text-align: center; display: flex; flex-direction: column; gap: 10px;">
+        <h2 style="margin: 0; font-size: 32px; font-weight: 900;">ليش تستخدم نسخة أبو نجد؟</h2>
+        <p style="margin: 0; color: #9a9aa5; font-size: 15px;">مصممة لتعطيك أفضل تجربة ديسكورد بدون تعقيد.</p>
       </div>
-      <div class="feature-card">
-        <div class="feature-icon">⚡</div>
-        <h3>أداء فائق وخفيف</h3>
-        <p>لا يستهلك الرام أو المعالج، ويحافظ على سرعة فتح ديسكورد والتنقل بين السيرفرات.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">🎨</div>
-        <h3>دعم كامل للثيمات</h3>
-        <p>اربط أي ثيم CSS خارجي أو خصص ألوان الواجهة بالكامل بضغطة زر من الإعدادات.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">🔄</div>
-        <h3>تحديثات تلقائية</h3>
-        <p>حدّث نسختك وإضافاتك مباشرة من داخل إعدادات ديسكورد بضغطة زر واحدة.</p>
+
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px;">
+
+        <div class="feat-card" style="background: #141418; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px; transition: all .15s ease;">
+          <div style="width: 42px; height: 42px; border-radius: 10px; background: rgba(234,179,8,0.12); display: flex; align-items: center; justify-content: center; color: var(--accent);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 12a9 9 0 0 1-15 6.7L3 16M21 3v5h-5M3 21v-5h5"/></svg>
+          </div>
+          <div style="font-weight: 800; font-size: 16px;">تحديثات تلقائية</div>
+          <div style="font-size: 13.5px; color: #9a9aa5; line-height: 1.8;">حدّث نسختك وإضافاتك مباشرة من داخل إعدادات ديسكورد بضغطة زر واحدة.</div>
+        </div>
+
+        <div class="feat-card" style="background: #141418; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px; transition: all .15s ease;">
+          <div style="width: 42px; height: 42px; border-radius: 10px; background: rgba(234,179,8,0.12); display: flex; align-items: center; justify-content: center; color: var(--accent);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="13.5" cy="6.5" r="2"/><circle cx="19" cy="13" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="19" r="2"/><path d="M12 2a10 10 0 1 0 8.5 15.5c.3-.5-.1-1-.7-.9-1 .2-2 0-2.6-.7-.7-.8-.6-2 .2-2.6.6-.5 1.2-1.3 1.2-2.3 0-5-3-9-6.6-9Z"/></svg>
+          </div>
+          <div style="font-weight: 800; font-size: 16px;">دعم كامل للثيمات</div>
+          <div style="font-size: 13.5px; color: #9a9aa5; line-height: 1.8;">اربط أي ثيم CSS خارجي أو خصص ألوان الواجهة بالكامل بضغطة زر من الإعدادات.</div>
+        </div>
+
+        <div class="feat-card" style="background: #141418; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px; transition: all .15s ease;">
+          <div style="width: 42px; height: 42px; border-radius: 10px; background: rgba(234,179,8,0.12); display: flex; align-items: center; justify-content: center; color: var(--accent);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg>
+          </div>
+          <div style="font-weight: 800; font-size: 16px;">أداء فائق وخفيف</div>
+          <div style="font-size: 13.5px; color: #9a9aa5; line-height: 1.8;">لا يستهلك الرام أو المعالج، ويحافظ على سرعة فتح ديسكورد والتنقل بين السيرفرات.</div>
+        </div>
+
+        <div class="feat-card" style="background: #141418; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px; transition: all .15s ease;">
+          <div style="width: 42px; height: 42px; border-radius: 10px; background: rgba(234,179,8,0.12); display: flex; align-items: center; justify-content: center; color: var(--accent);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 7a3 3 0 1 1 5.2-2A3 3 0 0 1 12 8H4Zm0 0v4h4a3 3 0 1 1 0 6H4v-6m8-4h8v8h-4a3 3 0 1 0 0 6h4"/></svg>
+          </div>
+          <div style="font-weight: 800; font-size: 16px;">إضافات حصرية مدمجة</div>
+          <div style="font-size: 13.5px; color: #9a9aa5; line-height: 1.8;">تأتي مع إضافات جاهزة مثل "وصولي" لتنبيه الرسائل المحذوفة، بدون الحاجة لتركيب ملفات يدوياً.</div>
+        </div>
+
       </div>
     </div>
   </section>
 
-  <!-- قسم مكتبة الإضافات -->
-  <section id="plugins" class="section">
-    <h2 class="section-title">مكتبة الإضافات (Plugins)</h2>
-    <p class="section-sub">ابحث في الإضافات المدمجة في نسخة أبو نجد وتعرّف على وظيفة كل إضافة.</p>
-
-    <div class="plugins-controls">
-      <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن إضافة (مثال: وصولي، رسائل، ثيمات...)" />
-      <button class="filter-btn active" data-filter="all">الكل</button>
-      <button class="filter-btn" data-filter="exclusive">حصرية لـ أبو نجد</button>
-      <button class="filter-btn" data-filter="utility">أدوات مساعدة</button>
-    </div>
-
-    <div class="plugins-grid" id="pluginsGrid"></div>
-  </section>
-
-  <!-- قسم التثبيت -->
-  <section id="install" class="section">
-    <h2 class="section-title">طريقة التثبيت في 3 خطوات</h2>
-    <p class="section-sub">عملية التثبيت تستغرق أقل من دقيقة واحدة.</p>
-    <div class="features-grid">
-      <div class="feature-card">
-        <div class="feature-icon">1️⃣</div>
-        <h3>حمّل أداة التثبيت</h3>
-        <p>اضغط على زر التحميل لتنزيل ملف <code>AbuNajdInstaller.exe</code> على جهازك.</p>
+  <section id="install" style="padding: 0 48px 96px; display: flex; justify-content: center;">
+    <div style="max-width: 900px; width: 100%; background: #121216; border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; padding: 44px; display: flex; flex-direction: column; gap: 28px;">
+      <div style="text-align: center; display: flex; flex-direction: column; gap: 8px;">
+        <h2 style="margin: 0; font-size: 26px; font-weight: 900;">طريقة التثبيت</h2>
+        <p style="margin: 0; color: #9a9aa5; font-size: 14px;">ثلاث خطوات بس وتصير جاهز.</p>
       </div>
-      <div class="feature-card">
-        <div class="feature-icon">2️⃣</div>
-        <h3>اختر نسخة ديسكورد</h3>
-        <p>شغّل الأداة واختر مسار ديسكورد المثبت لديك ثم اضغط على <strong>Install</strong>.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">3️⃣</div>
-        <h3>أعد تشغيل ديسكورد</h3>
-        <p>أعد تشغيل ديسكورد وستجد قسم <strong>أبو نجد</strong> في الإعدادات لتفعيل الإضافات.</p>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;">
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div style="width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #0a0a0d; font-weight: 900; font-size: 14px; display: flex; align-items: center; justify-content: center;">١</div>
+          <div style="font-weight: 700; font-size: 14.5px;">حمّل المثبّت</div>
+          <div style="font-size: 13px; color: #9a9aa5; line-height: 1.7;">نزّل ملف التثبيت من صفحة GitHub الرسمية.</div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div style="width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #0a0a0d; font-weight: 900; font-size: 14px; display: flex; align-items: center; justify-content: center;">٢</div>
+          <div style="font-weight: 700; font-size: 14.5px;">شغّله واتبع الخطوات</div>
+          <div style="font-size: 13px; color: #9a9aa5; line-height: 1.7;">يثبّت نفسه تلقائياً على ديسكورد بضغطة واحدة.</div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div style="width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #0a0a0d; font-weight: 900; font-size: 14px; display: flex; align-items: center; justify-content: center;">٣</div>
+          <div style="font-weight: 700; font-size: 14.5px;">افتح ديسكورد</div>
+          <div style="font-size: 13px; color: #9a9aa5; line-height: 1.7;">فعّل الإضافات والثيمات من إعدادات أبو نجد.</div>
+        </div>
       </div>
     </div>
   </section>
 
-  <footer>
-    تم التطوير بواسطة <strong>أبو نجد (Abu Najd)</strong> • مبني على نواة Vencord مفتوحة المصدر (GPL-3.0)
+  <footer style="margin-top: auto; padding: 32px 48px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+    <span style="font-size: 13px; color: #7a7a82;">أبو نجد — تعديل مبني على مصدر Vencord المفتوح.</span>
+    <a href="https://github.com/wasel2461-ui/AbuNajd" target="_blank" rel="noopener" class="anl" style="font-size: 13px; font-weight: 700;">GitHub ↗</a>
   </footer>
 
-  <script>
-    // قائمة الإضافات (تقدر تزيد عليها أي إضافة تبرمجها مستقبلاً)
-    const pluginsData = [
-      {
-        name: "وصولي (DeletedMessageAlert)",
-        tag: "exclusive",
-        tagLabel: "حصرية • أبو نجد",
-        desc: "ينبهك بتنبيه ملوّن قابل للتخصيص يظهر في الشاشة فور حذف أي شخص لرسالته في الشات مع عرض نص الرسالة ومدة بقاء التنبيه.",
-        author: "أبو نجد"
-      },
-      {
-        name: "MessageLogger",
-        tag: "utility",
-        tagLabel: "أداة مساعدة",
-        desc: "يحفظ سجل الرسائل المحذوفة والمعدلة داخل المحادثات للرجوع إليها في أي وقت.",
-        author: "Vencord Core"
-      },
-      {
-        name: "FakeNitro",
-        tag: "utility",
-        tagLabel: "أداة مساعدة",
-        desc: "يتيح لك استخدام الإيموجيات والملصقات المتحركة من أي سيرفر ورفع جودة البث.",
-        author: "Vencord Core"
-      },
-      {
-        name: "ThemeAttributes",
-        tag: "utility",
-        tagLabel: "أداة مساعدة",
-        desc: "يضيف خصائص CSS متقدمة لتخصيص مظهر وثيمات ديسكورد بدقة عالية.",
-        author: "Vencord Core"
-      }
-    ];
-
-    const grid = document.getElementById("pluginsGrid");
-    const searchInput = document.getElementById("searchInput");
-    const filterBtns = document.querySelectorAll(".filter-btn");
-    let currentFilter = "all";
-
-    function renderPlugins() {
-      const query = searchInput.value.trim().toLowerCase();
-      grid.innerHTML = "";
-
-      const filtered = pluginsData.filter(p => {
-        const matchesFilter = currentFilter === "all" || p.tag === currentFilter;
-        const matchesSearch =
-          p.name.toLowerCase().includes(query) ||
-          p.desc.toLowerCase().includes(query);
-        return matchesFilter && matchesSearch;
-      });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `<p style="color:#9ca3af;">لا توجد إضافات تطابق بحثك.</p>`;
-        return;
-      }
-
-      filtered.forEach(p => {
-        const card = document.createElement("div");
-        card.className = "plugin-card";
-        card.innerHTML = `
-          <div>
-            <div class="plugin-top">
-              <div class="plugin-name">${p.name}</div>
-              <span class="plugin-tag">${p.tagLabel}</span>
-            </div>
-            <p class="plugin-desc">${p.desc}</p>
-          </div>
-          <div class="plugin-footer">
-            <span>المطور: ${p.author}</span>
-            <span>مدمجة جاهزة ✓</span>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    searchInput.addEventListener("input", renderPlugins);
-
-    filterBtns.forEach(btn => {
-      btn.addEventListener("click", () => {
-        filterBtns.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentFilter = btn.dataset.filter;
-        renderPlugins();
-      });
-    });
-
-    renderPlugins();
-  </script>
+</div>
 </body>
 </html>
